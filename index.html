@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select Vida 360 — Proteção Completa para Você e Sua Família</title>
+  <meta name="description" content="Plano de benefícios com saúde, viagem e educação financeira em um único produto. Proteja o que importa por menos de R$ 2 por dia." />
+  <meta name="keywords" content="plano de benefícios, telemedicina, seguro viagem, educação financeira, Select Vida 360" />
+  <link rel="alternate" hreflang="pt-BR" href="./" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <!-- React + Babel CDN -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone@7.23.6/babel.min.js"></script>
+
+  <!-- Inicialização do tema antes do primeiro render (evita flash) -->
+  <script>
+    try {
+      var t = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch(e) {}
+  </script>
+
+  <style>
+    /* ═══════════════════════════════════════
+       DESIGN TOKENS — LIGHT MODE (DEFAULT)
+    ═══════════════════════════════════════ */
+    :root {
+      --roxo-profundo: #2E1065;
+      --roxo-principal: #7C3AED;
+      --lilas: #C084FC;
+      --lavanda: #EBD9FF;
+
+      --bg:        #FFFFFF;
+      --bg-alt:    #F8F7FF;
+      --bg-card:   #FFFFFF;
+      --text:      #1A1333;
+      --text-sec:  #4B5563;
+      --text-hint: #9CA3AF;
+      --border:    rgba(124,58,237,0.12);
+      --shadow:    0 2px 16px rgba(46,16,101,.08);
+      --shadow-h:  0 8px 36px rgba(46,16,101,.18);
+
+      --header-bg:    rgba(255,255,255,0.96);
+      --header-bord:  rgba(124,58,237,.08);
+
+      --disc-bg:   #EBD9FF;
+      --disc-text: #2E1065;
+
+      --table-stripe:  #F8F7FF;
+      --table-row-alt: #FFFFFF;
+
+      --step-bg:   #F8F7FF;
+      --faq-bg:    #FFFFFF;
+      --contact-bg:#F8F7FF;
+    }
+
+    /* ═══════════════════════════════════════
+       DESIGN TOKENS — DARK MODE
+    ═══════════════════════════════════════ */
+    [data-theme="dark"] {
+      --bg:        #0C0618;
+      --bg-alt:    #130A25;
+      --bg-card:   rgba(255,255,255,0.045);
+      --text:      #F0ECFF;
+      --text-sec:  #A99BC5;
+      --text-hint: #6B5F7E;
+      --border:    rgba(192,132,252,0.13);
+      --shadow:    0 2px 16px rgba(0,0,0,.35);
+      --shadow-h:  0 8px 36px rgba(0,0,0,.55);
+
+      --header-bg:   rgba(12,6,24,0.97);
+      --header-bord: rgba(192,132,252,.12);
+
+      --disc-bg:   rgba(192,132,252,0.08);
+      --disc-text: #C084FC;
+
+      --table-stripe:  rgba(255,255,255,0.025);
+      --table-row-alt: rgba(255,255,255,0.01);
+
+      --step-bg:   rgba(255,255,255,0.03);
+      --faq-bg:    rgba(255,255,255,0.03);
+      --contact-bg: #130A25;
+    }
+
+    /* ═══════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background .25s ease, color .25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ═══════════════════════════════════════
+       UTILIDADES
+    ═══════════════════════════════════════ */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .s-head {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .s-eyebrow {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--roxo-principal);
+      margin-bottom: .6rem;
+    }
+    .s-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .s-head p {
+      margin-top: .75rem;
+      color: var(--text-sec);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.65;
+    }
+
+    .ai { opacity: 0; transform: translateY(28px); transition: opacity .55s ease, transform .55s ease; }
+    .vis { opacity: 1; transform: none; }
+
+    /* ═══════════════════════════════════════
+       BOTÕES
+    ═══════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: .95rem;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      min-height: 48px;
+      padding: 0 1.6rem;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--roxo-principal), #9B59F5);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(124,58,237,.4);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 28px rgba(124,58,237,.55); }
+
+    .btn-wa {
+      background: #25D366;
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(37,211,102,.35);
+    }
+    .btn-wa:hover { box-shadow: 0 8px 28px rgba(37,211,102,.5); background: #22C45C; }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,.55);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+
+    /* ═══════════════════════════════════════
+       HEADER
+    ═══════════════════════════════════════ */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--header-bord);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: background .25s ease, border-color .25s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      gap: 1rem;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      text-decoration: none;
+    }
+    .logo-wrap img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+    .logo-name {
+      font-size: .97rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -.01em;
+      white-space: nowrap;
+    }
+    .logo-name .logo-360 {
+      color: var(--lilas);
+    }
+
+    nav.main-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+    nav.main-nav a {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--text-sec);
+      transition: color .15s;
+    }
+    nav.main-nav a:hover { color: var(--roxo-principal); }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .theme-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-sec);
+      transition: color .2s, background .2s, border-color .2s;
+    }
+    .theme-btn:hover { color: var(--roxo-principal); background: var(--lavanda); }
+    [data-theme="dark"] .theme-btn:hover { background: rgba(192,132,252,0.12); }
+
+    .header-wa { display: none; }
+
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: var(--header-bg);
+      border-top: 1px solid var(--border);
+      padding: 1rem 24px 1.5rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: .75rem 0;
+      font-weight: 600;
+      color: var(--text-sec);
+      border-bottom: 1px solid var(--border);
+      transition: color .15s;
+    }
+    .mobile-nav a:hover { color: var(--roxo-principal); }
+    .mobile-nav a:last-of-type { border-bottom: none; }
+    .mobile-nav .btn { margin-top: 1rem; width: 100%; }
+
+    @media (min-width: 1024px) {
+      .header-wa { display: flex; }
+      .menu-btn { display: none !important; }
+    }
+    @media (max-width: 1023px) {
+      nav.main-nav { display: none; }
+      .header-wa { display: none !important; }
+    }
+
+    /* ═══════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #1A0640 0%, #2E1065 45%, #5B21B6 100%);
+      overflow: hidden;
+      padding-top: 72px;
+    }
+
+    .hero-blur-1 {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,.35) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .hero-blur-2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(192,132,252,.2) 0%, transparent 70%);
+      bottom: -50px; left: -80px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 24px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      padding: .3rem 1rem;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--lilas);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 span { color: var(--lilas); }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: rgba(255,255,255,.75);
+      line-height: 1.65;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .85rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: 2rem;
+    }
+    .hero-tag {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px;
+      padding: .4rem .8rem;
+      font-size: .78rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.8);
+    }
+    .hero-tag svg { color: var(--lilas); }
+
+    .hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-card-stack {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .hero-main-card {
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 24px;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .hero-card-eyebrow {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--lilas);
+      margin-bottom: .5rem;
+    }
+    .hero-card-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-card-items {
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+    }
+    .hero-card-item {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      background: rgba(255,255,255,.07);
+      border-radius: 12px;
+      padding: .6rem .9rem;
+    }
+    .hero-card-item-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hero-card-item-label {
+      font-size: .85rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.9);
+    }
+    .hero-card-item-sub {
+      font-size: .72rem;
+      color: rgba(255,255,255,.5);
+    }
+
+    .hero-price-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: 1.5rem;
+      background: linear-gradient(145deg, #1A0845, #2D1162);
+      border: 1px solid rgba(192,132,252,0.4);
+      border-radius: 16px;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 12px 36px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07);
+      text-align: center;
+      min-width: 112px;
+    }
+    .hero-price-badge .badge-from {
+      font-size: .62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: rgba(192,132,252,.8);
+      margin-bottom: .2rem;
+    }
+    .hero-price-badge .badge-price {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+    }
+    .hero-price-badge .badge-unit {
+      font-size: .66rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.4);
+      margin-top: .18rem;
+    }
+
+    @media (max-width: 1023px) {
+      .hero-inner { grid-template-columns: 1fr; padding-top: 4rem; padding-bottom: 3rem; }
+      .hero-visual { display: none; }
+    }
+
+    /* ═══════════════════════════════════════
+       PILARES
+    ═══════════════════════════════════════ */
+    .pilares {
+      padding: 5rem 0;
+      background: var(--bg-alt);
+    }
+
+    .pilares-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .pilar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .pilar-card:hover {
+      box-shadow: var(--shadow-h);
+      transform: translateY(-4px);
+    }
+
+    .pilar-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+    }
+
+    .pilar-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: .4rem;
+    }
+    .pilar-card p {
+      font-size: .82rem;
+      color: var(--text-sec);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 1023px) { .pilares-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px)  { .pilares-grid { grid-template-columns: 1fr; } }
+
+    /* ═══════════════════════════════════════
+       BENEFIT SECTIONS
+    ═══════════════════════════════════════ */
+    .ben-sec {
+      padding: 5.5rem 0;
+      background: var(--bg);
+    }
+    .ben-sec.alt { background: var(--bg-alt); }
+
+    .ben-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .ben-photo {
+      border-radius: 24px;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow-h);
+    }
+
+    .ben-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20,5,50,.82) 0%, rgba(20,5,50,.1) 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+    }
+
+    .ben-photo-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.15);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .ben-photo-label {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--lilas);
+      margin-bottom: .3rem;
+    }
+
+    .ben-photo-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .ben-content h2 {
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .ben-content h2 span { color: var(--roxo-principal); }
+
+    .ben-desc {
+      color: var(--text-sec);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+      font-size: .97rem;
+    }
+
+    .ben-items {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      margin-bottom: 1.75rem;
+    }
+    .ben-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      padding: .75rem 1rem;
+      background: var(--bg-alt);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .ben-sec.alt .ben-item { background: var(--bg); }
+
+    .ben-item-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: var(--lavanda);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--roxo-principal);
+    }
+    [data-theme="dark"] .ben-item-icon { background: rgba(192,132,252,0.12); }
+
+    .ben-item-text strong {
+      display: block;
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .ben-item-text span {
+      font-size: .78rem;
+      color: var(--text-sec);
+    }
+
+    .disc-box {
+      background: var(--disc-bg);
+      border-left: 3px solid var(--roxo-principal);
+      border-radius: 0 10px 10px 0;
+      padding: .9rem 1.1rem;
+      font-size: .78rem;
+      color: var(--disc-text);
+      line-height: 1.55;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 1023px) {
+      .ben-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* ═══════════════════════════════════════
+       PLANOS
+    ═══════════════════════════════════════ */
+    .planos {
+      padding: 5.5rem 0;
+      background: var(--roxo-profundo);
+      position: relative;
+      overflow: hidden;
+    }
+    .planos::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .planos .s-head h2 { color: #fff; }
+    .planos .s-head p { color: rgba(255,255,255,.65); }
+    .planos .s-eyebrow { color: var(--lilas); }
+
+    .planos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .plano-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .plano-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+
+    .plano-card.destaque {
+      background: rgba(255,255,255,.12);
+      border-color: rgba(212,181,78,.45);
+      box-shadow: 0 0 0 1px rgba(212,181,78,.2), 0 8px 40px rgba(0,0,0,.3);
+    }
+
+    .plano-top-bar {
+      height: 4px;
+      background: rgba(255,255,255,.12);
+    }
+    .plano-card.destaque .plano-top-bar {
+      background: linear-gradient(90deg, #B8961E, #E8C84A, #F5D97A, #E8C84A, #B8961E);
+    }
+    .plano-card.destaque .plano-label { color: #E2C45A; }
+    .plano-card.destaque .plano-label-dot { background: #E2C45A; }
+
+    .plano-body { padding: 2rem; }
+
+    .plano-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--lilas);
+      margin-bottom: .5rem;
+    }
+    .plano-label-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--lilas);
+    }
+
+    .plano-name {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .plano-name small {
+      display: block;
+      font-size: .75rem;
+      font-weight: 600;
+      opacity: .55;
+      margin-top: .2rem;
+    }
+
+    .plano-price-block {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .plano-price-main {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+    }
+    .plano-price-main sup {
+      font-size: 1rem;
+      font-weight: 700;
+      vertical-align: top;
+      margin-top: .4rem;
+      display: inline-block;
+    }
+    .plano-price-period {
+      font-size: .8rem;
+      color: rgba(255,255,255,.5);
+      font-weight: 500;
+    }
+    .plano-price-pix {
+      margin-top: .6rem;
+      font-size: .82rem;
+      color: rgba(255,255,255,.7);
+    }
+    .plano-price-pix strong { color: var(--lilas); }
+    .plano-price-parc {
+      font-size: .78rem;
+      color: rgba(255,255,255,.5);
+      margin-top: .2rem;
+    }
+
+    .plano-cta { width: 100%; margin-bottom: 1.5rem; }
+
+    .plano-items { display: flex; flex-direction: column; gap: .55rem; }
+    .plano-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      font-size: .82rem;
+      color: rgba(255,255,255,.75);
+    }
+    .plano-item-check {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: rgba(192,132,252,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--lilas);
+      margin-top: 1px;
+    }
+    .plano-card.destaque .plano-item-check { background: rgba(192,132,252,.3); }
+
+    @media (max-width: 768px) { .planos-grid { grid-template-columns: 1fr; } }
+
+    /* ═══════════════════════════════════════
+       COMPARAÇÃO
+    ═══════════════════════════════════════ */
+    .comp {
+      padding: 5.5rem 0;
+      background: var(--bg-alt);
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .comp-table thead tr {
+      background: linear-gradient(135deg,#2E1065,#7C3AED);
+    }
+    .comp-table thead th {
+      padding: 1.1rem 1.2rem;
+      font-size: .82rem;
+      font-weight: 700;
+      color: rgba(255,255,255,.85);
+      text-align: center;
+      letter-spacing: .04em;
+    }
+    .comp-table thead th:first-child { text-align: left; color: #fff; }
+    .comp-table thead th.hl { background: rgba(255,255,255,.1); color: #fff; }
+
+    .comp-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background .15s;
+    }
+    .comp-table tbody tr:nth-child(even) { background: var(--table-stripe); }
+    .comp-table tbody tr:nth-child(odd)  { background: var(--table-row-alt); }
+    .comp-table tbody tr:hover { background: var(--disc-bg); }
+
+    .comp-table td {
+      padding: .9rem 1.2rem;
+      font-size: .82rem;
+      color: var(--text-sec);
+      text-align: center;
+      vertical-align: middle;
+    }
+    .comp-table td:first-child { text-align: left; font-weight: 600; color: var(--text); }
+    .comp-table td.hl { background: rgba(124,58,237,.04); }
+    .check-y { color: #22C55E; display: flex; justify-content: center; }
+    .check-n { color: var(--border); display: flex; justify-content: center; }
+
+    /* ═══════════════════════════════════════
+       COMO FUNCIONA — CONECTORES
+    ═══════════════════════════════════════ */
+    .como {
+      padding: 5.5rem 0;
+      background: var(--bg);
+    }
+
+    .steps-row {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .step-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 1rem .75rem;
+    }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--roxo-principal), #9B59F5);
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(124,58,237,.4);
+      margin-bottom: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-connector {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      height: 56px;
+      align-self: flex-start;
+    }
+    .step-connector-line {
+      width: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--roxo-principal), var(--lilas));
+    }
+    .step-connector-arr {
+      color: var(--lilas);
+      display: flex;
+      align-items: center;
+      margin-left: -7px;
+    }
+
+    .step-card h3 {
+      font-size: .97rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: .4rem;
+    }
+    .step-card p {
+      font-size: .78rem;
+      color: var(--text-sec);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 900px) {
+      .steps-row { flex-direction: column; align-items: flex-start; }
+      .step-card  { flex-direction: row; align-items: flex-start; text-align: left; gap: 1rem; padding: .5rem 0; }
+      .step-num   { margin-bottom: 0; flex-shrink: 0; }
+      .step-connector { padding: 0 0 0 28px; height: auto; align-self: auto; }
+      .step-connector-line { width: 2px; height: 24px; background: linear-gradient(180deg, var(--roxo-principal), var(--lilas)); }
+      .step-connector-arr { transform: rotate(90deg); margin-left: 0; margin-top: -7px; }
+    }
+
+    /* ═══════════════════════════════════════
+       FAQ
+    ═══════════════════════════════════════ */
+    .faq {
+      padding: 5.5rem 0;
+      background: var(--bg-alt);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--faq-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: box-shadow .2s;
+    }
+    .faq-item.open { box-shadow: var(--shadow); }
+
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 1.4rem;
+      cursor: pointer;
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--text);
+      gap: .75rem;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+    .faq-q:hover { color: var(--roxo-principal); }
+
+    .faq-chevron {
+      flex-shrink: 0;
+      color: var(--roxo-principal);
+      transition: transform .2s;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    .faq-a {
+      display: none;
+      padding: 0 1.4rem 1.1rem;
+      font-size: .85rem;
+      color: var(--text-sec);
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ═══════════════════════════════════════
+       CONTATO
+    ═══════════════════════════════════════ */
+    .contato {
+      padding: 5.5rem 0;
+      background: var(--contact-bg);
+    }
+
+    .contato-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contato-left .s-head { text-align: left; margin-bottom: 1.75rem; }
+
+    .contato-desc {
+      color: var(--text-sec);
+      line-height: 1.65;
+      margin-bottom: 2rem;
+      font-size: .95rem;
+    }
+
+    .contato-items { display: flex; flex-direction: column; gap: .85rem; }
+
+    .contato-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .85rem;
+      padding: 1rem 1.1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .contato-item-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--lavanda);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--roxo-principal);
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .contato-item-icon { background: rgba(192,132,252,0.12); }
+
+    .contato-item-info strong {
+      display: block;
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--text-hint);
+      margin-bottom: .15rem;
+    }
+    .contato-item-info span {
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .contato-item-info a {
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--roxo-principal);
+      transition: color .15s;
+    }
+    .contato-item-info a:hover { color: var(--lilas); }
+
+    .contato-right { position: sticky; top: 90px; }
+
+    .contato-map-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .contato-map-frame {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .contato-map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .contato-map-info {
+      padding: 1.25rem 1.5rem;
+    }
+    .contato-map-info p {
+      font-size: .82rem;
+      color: var(--text-sec);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 1023px) {
+      .contato-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .contato-right { position: static; }
+    }
+
+    /* ═══════════════════════════════════════
+       CTA FINAL
+    ═══════════════════════════════════════ */
+    .cta-final {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, rgba(46,16,101,.9), rgba(91,33,182,.85)), url('assets/MU-escritorio.webp') center/cover no-repeat;
+      text-align: center;
+    }
+    .cta-final h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: .75rem;
+    }
+    .cta-final p {
+      color: rgba(255,255,255,.7);
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      line-height: 1.65;
+    }
+    .cta-final-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    footer {
+      background: #0A0518;
+      color: rgba(255,255,255,.55);
+      padding: 3.5rem 0 2rem;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-brand img { height: 40px; margin-bottom: 1rem; }
+    .footer-brand p {
+      font-size: .82rem;
+      line-height: 1.65;
+      max-width: 300px;
+    }
+
+    .footer-col h4 {
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: rgba(255,255,255,.85);
+      margin-bottom: .9rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .4rem; }
+    .footer-col ul li a {
+      font-size: .82rem;
+      transition: color .15s;
+    }
+    .footer-col ul li a:hover { color: var(--lilas); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem;
+      font-size: .75rem;
+    }
+
+    @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr; } }
+
+    /* ═══════════════════════════════════════
+       WA FLOAT BUTTON
+    ═══════════════════════════════════════ */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.5);
+      z-index: 999;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,.65); }
+
+    section[id] { scroll-margin-top: 80px; }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CONSTANTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const WA = "5511966466614";
+const WA_MSG = encodeURIComponent("Olá! Vim pelo site da Select Vida 360 e gostaria de saber mais sobre os planos.");
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SVG ICONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const ic = {
+  Sun: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>,
+  Moon: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>,
+  Menu: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>,
+  Close: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>,
+  Wa: p => <svg {...p} viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>,
+  Heart: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>,
+  Plane: p => <svg {...p} viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>,
+  Chart: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>,
+  Tag: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>,
+  Shield: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
+  Check: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>,
+  CheckCircle: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>,
+  XMark: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>,
+  Chevron: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>,
+  Arrow: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>,
+  Phone: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42C1.6 2.4 2.37 1.6 3.38 1.5h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l1.77-1.77a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>,
+  Mail: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>,
+  Insta: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>,
+  Clock: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+  MapPin: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>,
+  Gift: p => <svg {...p} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>,
+  Star: p => <svg {...p} viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>,
+};
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HOOK — TEMA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function useTheme() {
+  const [theme, setTheme] = React.useState(() => {
+    try { return localStorage.getItem('theme') || 'light'; } catch(e) { return 'light'; }
+  });
+  const toggle = () => {
+    const next = theme === 'light' ? 'dark' : 'light';
+    setTheme(next);
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e) {}
+  };
+  React.useEffect(() => { document.documentElement.setAttribute('data-theme', theme); }, [theme]);
+  return [theme, toggle];
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HOOK — SCROLL REVEAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function useReveal() {
+  React.useEffect(() => {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.ai').forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HEADER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function Header({ theme, toggle }) {
+  const [open, setOpen] = React.useState(false);
+  const logoSrc = 'assets/MU-logo.png';
+
+  const links = [
+    ['#saude','Saúde'],['#viagem','Viagem'],['#financeiro','Financeiro'],
+    ['#planos','Planos'],['#faq','FAQ'],['#contato','Contato'],
+  ];
+
+  return (
+    <header>
+      <div className="header-inner">
+        <a href="#" className="logo-wrap" aria-label="Select Vida 360">
+          <img src={logoSrc} alt="" />
+          <span className="logo-name">Select Vida <span className="logo-360">360</span></span>
+        </a>
+
+        <nav className="main-nav" aria-label="Navegação principal">
+          {links.map(([h,l]) => <a key={h} href={h}>{l}</a>)}
+        </nav>
+
+        <div className="header-controls">
+          <button className="theme-btn" onClick={toggle}
+            aria-label={theme === 'light' ? 'Ativar modo escuro' : 'Ativar modo claro'}>
+            {theme === 'light' ? <ic.Moon width={20} height={20}/> : <ic.Sun width={20} height={20}/>}
+          </button>
+          <a href={`https://wa.me/${WA}?text=${WA_MSG}`} target="_blank" rel="noopener noreferrer"
+            className="btn btn-wa header-wa" aria-label="Falar no WhatsApp">
+            <ic.Wa width={18} height={18}/> Falar no WhatsApp
+          </a>
+          <button className="menu-btn" onClick={() => setOpen(o=>!o)}
+            aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open}>
+            {open ? <ic.Close width={22} height={22}/> : <ic.Menu width={22} height={22}/>}
+          </button>
+        </div>
+      </div>
+
+      <div className={`mobile-nav${open ? ' open' : ''}`} aria-hidden={!open}>
+        {links.map(([h,l]) => <a key={h} href={h} onClick={() => setOpen(false)}>{l}</a>)}
+        <a href={`https://wa.me/${WA}?text=${WA_MSG}`} target="_blank" rel="noopener noreferrer"
+          className="btn btn-wa"><ic.Wa width={18} height={18}/> Falar no WhatsApp</a>
+      </div>
+    </header>
+  );
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HERO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function Hero() {
+  const cards = [
+    { icon: <ic.Heart width={18} height={18}/>, bg:'#E0F2FE', ico:'#0EA5E9', label:'Saúde 360', sub:'Telemedicina 24h + descontos' },
+    { icon: <ic.Plane width={18} height={18}/>, bg:'#DCFCE7', ico:'#16A34A', label:'Viagem 360', sub:'Assistência em 190+ países' },
+    { icon: <ic.Chart width={18} height={18}/>, bg:'#FEF9C3', ico:'#CA8A04', label:'Financeiro 360', sub:'Hub de crédito e proteção' },
+  ];
+
+  return (
+    <section className="hero" aria-label="Apresentação">
+      <div className="hero-blur-1" aria-hidden="true"/>
+      <div className="hero-blur-2" aria-hidden="true"/>
+      <div className="hero-inner">
+        <div>
+          <div className="hero-badge"><ic.Shield width={12} height={12}/> Proteção 360 para toda a família</div>
+          <h1>Cuide de tudo que<br/>realmente <span>importa</span></h1>
+          <p className="hero-sub">Saúde, viagem e educação financeira reunidos em um único plano acessível. Por menos de R$&nbsp;2 por dia.</p>
+          <div className="hero-ctas">
+            <a href={`https://wa.me/${WA}?text=${WA_MSG}`} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
+              <ic.Wa width={20} height={20}/> Falar no WhatsApp
+            </a>
+            <a href="#planos" className="btn btn-outline">Ver os planos <ic.Arrow width={16} height={16}/></a>
+          </div>
+          <div className="hero-tags">
+            {['Sem carência','Cancele quando quiser','Cobertura imediata'].map(t => (
+              <div key={t} className="hero-tag"><ic.Check width={12} height={12}/>{t}</div>
+            ))}
+          </div>
+        </div>
+
+        <div className="hero-visual" aria-hidden="true">
+          <div className="hero-card-stack">
+            <div className="hero-main-card">
+              <div className="hero-card-eyebrow">Select Vida 360</div>
+              <div className="hero-card-title">Seus 4 pilares de proteção</div>
+              <div className="hero-card-items">
+                {cards.map(c => (
+                  <div key={c.label} className="hero-card-item">
+                    <div className="hero-card-item-icon" style={{background:c.bg}}>
+                      <span style={{color:c.ico}}>{c.icon}</span>
+                    </div>
+                    <div>
+                      <div className="hero-card-item-label">{c.label}</div>
+                      <div className="hero-card-item-sub">{c.sub}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="hero-price-badge">
+              <div className="badge-from">a partir de</div>
+              <div className="badge-price"><sup>R$</sup>747</div>
+              <div className="badge-unit">por ano</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PILARES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function Pilares() {
+  const data = [
+    { icon:<ic.Heart width={26} height={26}/>, bg:'#E0F2FE', ico:'#0EA5E9', title:'Saúde 360', desc:'Telemedicina, descontos em consultas, exames e medicamentos.' },
+    { icon:<ic.Plane width={26} height={26}/>, bg:'#DCFCE7', ico:'#16A34A', title:'Viagem 360', desc:'Seguro viagem premium para destinos nacionais e internacionais.' },
+    { icon:<ic.Chart width={26} height={26}/>, bg:'#FEF9C3', ico:'#CA8A04', title:'Financeiro 360', desc:'Hub de crédito, seguros e educação financeira para o futuro.' },
+  ];
+  return (
+    <section className="pilares" aria-labelledby="pilares-h2">
+      <div className="container">
+        <div className="s-head ai">
+          <span className="s-eyebrow">O que você recebe</span>
+          <h2 id="pilares-h2">Quatro pilares, uma proteção completa</h2>
+          <p>Cada pilar foi pensado para cobrir as necessidades mais importantes da sua vida e da sua família.</p>
+        </div>
+        <div className="pilares-grid">
+          {data.map((p,i) => (
+            <div key={p.title} className="pilar-card ai" style={{transitionDelay:`${i*.08}s`}}>
+              <div className="pilar-icon" style={{background:p.bg}}>
+                <span style={{color:p.ico}}>{p.icon}</span>
+              </div>
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   BENEFIT SECTION
+   imgSrc: caminho relativo (ex.: "assets/MU-saude.jpg")
+   Se o arquivo não existir o gradiente aparece normalmente.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function BenSection({ id, alt, label, icon, photoGrad, photoTitle, imgSrc, title, titleHL, desc, items, disclaimer }) {
+  const photoStyle = imgSrc
+    ? { backgroundImage: `url(${imgSrc})` }
+    : { background: photoGrad };
+
+  const waText = encodeURIComponent(`Olá! Quero saber mais sobre o ${label} da Select Vida 360.`);
+
+  return (
+    <section className={`ben-sec${alt?' alt':''}`} id={id} aria-labelledby={`${id}-h2`}>
+      <div className="container">
+        <div className="ben-inner" style={alt ? {direction:'rtl'} : undefined}>
+          <div style={alt ? {direction:'ltr'} : undefined}>
+            <div className="ben-photo ai" style={photoStyle} role="img" aria-label={label}>
+              <div className="ben-photo-overlay">
+                <div className="ben-photo-icon">{icon}</div>
+                <div className="ben-photo-label">{label}</div>
+                <div className="ben-photo-title">{photoTitle}</div>
+              </div>
+            </div>
+          </div>
+          <div className="ben-content ai" style={alt ? {direction:'ltr'} : undefined}>
+            <span className="s-eyebrow">{label}</span>
+            <h2 id={`${id}-h2`}>{title} <span>{titleHL}</span></h2>
+            <p className="ben-desc">{desc}</p>
+            <div className="ben-items">
+              {items.map((item,i) => (
+                <div key={i} className="ben-item">
+                  <div className="ben-item-icon"><ic.Check width={14} height={14}/></div>
+                  <div className="ben-item-text">
+                    <strong>{item.t}</strong>
+                    {item.s && <span>{item.s}</span>}
+                  </div>
+                </div>
+              ))}
+            </div>
+            {disclaimer && <div className="disc-box">{disclaimer}</div>}
+            <div style={{marginTop:'1.75rem'}}>
+              <a href={`https://wa.me/${WA}?text=${waText}`} target="_blank" rel="noopener noreferrer"
+                className="btn btn-primary">
+                Quero esse benefício <ic.Arrow width={16} height={16}/>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PLANOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function Planos() {
+  const planos = [
+    {
+      tier: 'Essencial', name: 'Select Vida 360', sub: 'Plano Individual',
+      priceAnual:'747', pix:'R$ 709,65', pix2:'5% off no Pix', parc:'ou 12× de R$ 62,25',
+      cta:'Contratar Individual',
+      items:['Telemedicina 24h com especialistas','Descontos em consultas e exames','Hub Velox — crédito e educação financeira','Seguro Viagem Nacional incluso'],
+    },
+    {
+      tier: 'Mais completo', name: 'Select Vida 360 Família', sub: 'Plano Família', destaque: true,
+      priceAnual:'1.397', pix:'R$ 1.327,15', pix2:'5% off no Pix', parc:'ou 12× de R$ 116,42',
+      cta:'Contratar Família',
+      items:['Tudo do plano Individual','Cobertura para cônjuge e dependentes','Seguro Viagem Nacional + Internacional','Telemedicina para toda a família'],
+    },
+  ];
+
+  return (
+    <section className="planos" id="planos" aria-labelledby="planos-h2">
+      <div className="container" style={{position:'relative',zIndex:1}}>
+        <div className="s-head ai">
+          <span className="s-eyebrow">Escolha seu plano</span>
+          <h2 id="planos-h2">Proteção completa para cada momento da vida</h2>
+          <p>Planos anuais com cancelamento a qualquer momento e cobertura imediata.</p>
+        </div>
+        <div className="planos-grid">
+          {planos.map((p,i) => (
+            <div key={i} className={`plano-card ai${p.destaque?' destaque':''}`} style={{transitionDelay:`${i*.1}s`}}>
+              <div className="plano-top-bar"/>
+              <div className="plano-body">
+                <div className="plano-label">
+                  {p.destaque
+                    ? <ic.Star width={11} height={11} style={{color:'#E2C45A',flexShrink:0}}/>
+                    : <div className="plano-label-dot"/>}
+                  {p.tier}
+                </div>
+                <div className="plano-name">{p.name}<small>{p.sub}</small></div>
+                <div className="plano-price-block">
+                  <div className="plano-price-main"><sup>R$</sup>{p.priceAnual}</div>
+                  <div className="plano-price-period">por ano</div>
+                  <div className="plano-price-pix"><strong>{p.pix}</strong> — {p.pix2}</div>
+                  <div className="plano-price-parc">{p.parc}</div>
+                </div>
+                <a href={`https://wa.me/${WA}?text=${encodeURIComponent('Olá! Tenho interesse no '+p.name+'. Como faço para contratar?')}`}
+                  target="_blank" rel="noopener noreferrer" className="btn btn-wa plano-cta">
+                  <ic.Wa width={18} height={18}/> {p.cta}
+                </a>
+                <ul className="plano-items" role="list">
+                  {p.items.map((item,j) => (
+                    <li key={j} className="plano-item" role="listitem">
+                      <div className="plano-item-check"><ic.Check width={10} height={10}/></div>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   COMPARAÇÃO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function Comp() {
+  const rows = [
+    ['Telemedicina 24h',true,true],['Descontos em consultas e exames',true,true],
+    ['Descontos em medicamentos',true,true],
+    ['Hub Velox — crédito e finanças',true,true],['Seguro Viagem Nacional',true,true],
+    ['Seguro Viagem Internacional',false,true],['Cobertura para cônjuge e dependentes',false,true],
+    ['Suporte jurídico básico',true,true],
+  ];
+  const Y = () => <span className="check-y"><ic.CheckCircle width={20} height={20}/></span>;
+  const N = () => <span className="check-n"><ic.XMark width={18} height={18}/></span>;
+
+  return (
+    <section className="comp" id="comparacao" aria-labelledby="comp-h2">
+      <div className="container">
+        <div className="s-head ai">
+          <span className="s-eyebrow">Compare os planos</span>
+          <h2 id="comp-h2">Individual ou Família — qual é o seu?</h2>
+        </div>
+        <div className="ai" style={{overflowX:'auto'}}>
+          <table className="comp-table" aria-label="Comparação Individual vs Família">
+            <thead><tr>
+              <th scope="col">Benefício</th>
+              <th scope="col">Individual</th>
+              <th scope="col" className="hl">Família</th>
+            </tr></thead>
+            <tbody>
+              {rows.map(([feat,ind,fam],i) => (
+                <tr key={i}>
+                  <td>{feat}</td><td>{ind?<Y/>:<N/>}</td><td className="hl">{fam?<Y/>:<N/>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   COMO FUNCIONA — COM CONECTORES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function Como() {
+  const steps = [
+    { n:'1', title:'Escolha seu plano', desc:'Individual ou Família — de acordo com quem você quer proteger.' },
+    { n:'2', title:'Contrate pelo WhatsApp', desc:'Rápido, sem burocracia e com suporte humano em tempo real.' },
+    { n:'3', title:'Receba seu acesso', desc:'Credenciais e carteirinha digital no e-mail em até 24h.' },
+    { n:'4', title:'Use imediatamente', desc:'Cobertura ativa no mesmo dia. Nenhuma carência.' },
+    { n:'5', title:'Aproveite 360 dias', desc:'Suporte contínuo, atualizações de benefícios e renovação facilitada.' },
+  ];
+
+  return (
+    <section className="como" aria-labelledby="como-h2">
+      <div className="container">
+        <div className="s-head ai">
+          <span className="s-eyebrow">Passo a passo</span>
+          <h2 id="como-h2">Como contratar em 5 minutos</h2>
+          <p>Sem formulários longos, sem espera — tudo resolvido pelo WhatsApp.</p>
+        </div>
+        <div className="steps-row ai" role="list">
+          {steps.map((s,i) => (
+            <React.Fragment key={s.n}>
+              <div className="step-card" role="listitem">
+                <div className="step-num" aria-label={`Passo ${s.n}`}>{s.n}</div>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </div>
+              {i < steps.length-1 && (
+                <div className="step-connector" aria-hidden="true">
+                  <div className="step-connector-line"/>
+                  <div className="step-connector-arr"><ic.Arrow width={14} height={14}/></div>
+                </div>
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FAQ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function FAQ() {
+  const [open, setOpen] = React.useState(null);
+  const items = [
+    { q:'O plano tem carência?', a:'Não. A cobertura entra em vigor imediatamente após a confirmação do pagamento. Você já pode usar todos os benefícios no mesmo dia da contratação.' },
+    { q:'Posso cancelar quando quiser?', a:'Sim. O cancelamento é feito pelo WhatsApp, sem multa e sem burocracia. Caso o plano seja cancelado antes do fim do período contratado, o valor proporcional é devolvido conforme a política vigente.' },
+    { q:'O plano Família cobre quantas pessoas?', a:'O plano Família cobre o titular, o cônjuge e até 3 dependentes diretos (filhos ou equivalentes legais). Para mais dependentes, consulte nossa equipe.' },
+    { q:'Como funciona a telemedicina?', a:'Você acessa o aplicativo ou link disponibilizado após a contratação e agenda ou inicia uma consulta com médicos credenciados em diversas especialidades, disponíveis 24 horas por dia, 7 dias por semana.' },
+    { q:'O seguro viagem cobre destinos internacionais?', a:'O plano Individual inclui cobertura nacional. O plano Família inclui cobertura nacional e internacional. Ambos seguem as condições gerais da apólice, disponíveis no momento da contratação.' },
+    { q:'O Hub Velox é gratuito para todos os planos?', a:'Sim. O acesso ao Hub Velox — com condições especiais de crédito, seguros e educação financeira — está incluso em ambos os planos sem custo adicional.' },
+  ];
+
+  return (
+    <section className="faq" id="faq" aria-labelledby="faq-h2">
+      <div className="container">
+        <div className="s-head ai">
+          <span className="s-eyebrow">Dúvidas frequentes</span>
+          <h2 id="faq-h2">Tudo que você precisa saber</h2>
+        </div>
+        <div className="faq-list" role="list">
+          {items.map((item,i) => (
+            <div key={i} className={`faq-item${open===i?' open':''}`} role="listitem">
+              <button className="faq-q" onClick={() => setOpen(open===i?null:i)}
+                aria-expanded={open===i} id={`faq-q-${i}`} aria-controls={`faq-a-${i}`}>
+                {item.q}
+                <span className="faq-chevron" aria-hidden="true"><ic.Chevron width={20} height={20}/></span>
+              </button>
+              <div id={`faq-a-${i}`} className="faq-a" role="region" aria-labelledby={`faq-q-${i}`}>
+                {item.a}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CONTATO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function Contato() {
+  const contItems = [
+    { icon:<ic.Wa width={20} height={20}/>, label:'WhatsApp',
+      node:<a href={`https://wa.me/${WA}?text=${WA_MSG}`} target="_blank" rel="noopener noreferrer">Clique para conversar</a> },
+    { icon:<ic.Mail  width={20} height={20}/>, label:'E-mail',
+      node:<a href="mailto:atendimento@selectvida.com.br">atendimento@selectvida.com.br</a> },
+    { icon:<ic.Insta width={20} height={20}/>, label:'Instagram',
+      node:<a href="https://instagram.com/selectvida360" target="_blank" rel="noopener noreferrer">@selectvida360</a> },
+    { icon:<ic.Clock width={20} height={20}/>, label:'Atendimento',
+      node:<span>Segunda a sexta, das 9h às 18h</span> },
+    { icon:<ic.MapPin width={20} height={20}/>, label:'Endereço',
+      node:<span>R. Andrea Paulinetti, 406 — Jardim das Acácias<br/>São Paulo, SP — CEP 04.707-051</span> },
+  ];
+
+  return (
+    <section className="contato" id="contato" aria-labelledby="contato-h2">
+      <div className="container">
+        <div className="contato-inner">
+          <div className="contato-left">
+            <div className="s-head ai" style={{textAlign:'left',marginBottom:'1.75rem'}}>
+              <span className="s-eyebrow">Fale conosco</span>
+              <h2 id="contato-h2">Entre em contato</h2>
+            </div>
+            <p className="contato-desc ai">
+              Nossa equipe está pronta para tirar dúvidas, auxiliar na escolha do plano ideal e cuidar de tudo para você. O jeito mais rápido de falar com a gente é pelo WhatsApp.
+            </p>
+            <a href={`https://wa.me/${WA}?text=${WA_MSG}`} target="_blank" rel="noopener noreferrer"
+              className="btn btn-wa ai" style={{marginBottom:'2rem'}}>
+              <ic.Wa width={20} height={20}/> Falar no WhatsApp agora
+            </a>
+            <div className="contato-items ai">
+              {contItems.map((c,i) => (
+                <div key={i} className="contato-item">
+                  <div className="contato-item-icon">{c.icon}</div>
+                  <div className="contato-item-info">
+                    <strong>{c.label}</strong>
+                    {c.node}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="contato-right ai">
+            <div className="contato-map-card">
+              <div className="contato-map-frame">
+                {/* Substitua o src pelo embed do Google Maps com o endereço real */}
+                <iframe
+                  src="https://maps.google.com/maps?q=R+Andrea+Paulinetti+406,+Jardim+das+Acacias,+São+Paulo,+SP&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  title="Localização Select Vida 360"
+                  loading="lazy"
+                  allowFullScreen
+                  aria-label="Mapa de localização"
+                />
+              </div>
+              <div className="contato-map-info">
+                <p>R. Andrea Paulinetti, 406 — Jardim das Acácias, São Paulo, SP — CEP 04.707-051</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CTA FINAL + FOOTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function CtaFinal() {
+  return (
+    <section className="cta-final" aria-label="Chamada para ação">
+      <div className="container ai">
+        <h2>Comece hoje a proteger quem você ama</h2>
+        <p>Contratação em minutos pelo WhatsApp. Sem burocracia, com cobertura imediata.</p>
+        <div className="cta-final-btns">
+          <a href={`https://wa.me/${WA}?text=${WA_MSG}`} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
+            <ic.Wa width={20} height={20}/> Falar no WhatsApp
+          </a>
+          <a href="#planos" className="btn btn-outline">Ver os planos</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer>
+      <div className="container">
+        <div className="footer-inner">
+          <div className="footer-brand">
+            <img src="assets/MU-logo.png" alt="Select Vida 360"/>
+            <p>Proteção completa em saúde, viagem e educação financeira para você e sua família.</p>
+          </div>
+          <nav className="footer-col" aria-label="Planos">
+            <h4>Planos</h4>
+            <ul>
+              <li><a href="#planos">Individual</a></li>
+              <li><a href="#planos">Família</a></li>
+              <li><a href="#comparacao">Comparação</a></li>
+            </ul>
+          </nav>
+          <nav className="footer-col" aria-label="Acesso rápido">
+            <h4>Acesso rápido</h4>
+            <ul>
+              <li><a href="#saude">Saúde</a></li>
+              <li><a href="#viagem">Viagem</a></li>
+              <li><a href="#financeiro">Financeiro</a></li>
+              <li><a href="#faq">Dúvidas</a></li>
+              <li><a href="#contato">Contato</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div className="footer-bottom">
+          <span>&copy; {new Date().getFullYear()} Select Vida 360. Todos os direitos reservados.</span>
+          <span>CNPJ: XX.XXX.XXX/XXXX-XX</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   APP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function App() {
+  const [theme, toggle] = useTheme();
+  useReveal();
+
+  // Seções de benefícios
+  // Para adicionar imagens reais: salve os arquivos em assets/ com o nome indicado em imgSrc
+  const benSections = [
+    {
+      id:'saude', alt:false, label:'Saúde 360',
+      icon:<ic.Heart width={22} height={22}/>,
+      photoGrad:'linear-gradient(135deg,#0C4A6E,#0EA5E9)',
+      photoTitle:'Cuide da saúde sem sair de casa',
+      imgSrc:'assets/MU-saude.webp',
+      title:'Cuide da saúde com', titleHL:'inteligência e praticidade',
+      desc:'Acesso imediato a médicos online, descontos reais em consultas, exames e medicamentos — para você e sua família, 24 horas por dia, 365 dias por ano.',
+      items:[
+        {t:'Telemedicina 24h', s:'Consulte médicos de múltiplas especialidades sem sair de casa.'},
+        {t:'Descontos em consultas e exames', s:'Rede credenciada com até 50% de desconto.'},
+        {t:'Descontos em medicamentos', s:'Farmácias parceiras com condições especiais.'},
+        {t:'Check-up preventivo', s:'Apoio a cuidados preventivos e acompanhamento de saúde.'},
+      ],
+      disclaimer:'A telemedicina é prestada por médicos devidamente habilitados. Consultas de emergência devem ser realizadas em unidades de pronto-socorro.',
+    },
+    {
+      id:'viagem', alt:true, label:'Viagem 360',
+      icon:<ic.Plane width={22} height={22}/>,
+      photoGrad:'linear-gradient(135deg,#064E3B,#10B981)',
+      photoTitle:'Viaje protegido pelo mundo',
+      imgSrc:'assets/MU-viagem.webp',
+      title:'Viaje pelo mundo', titleHL:'com segurança total',
+      desc:'Assistência em viagem abrangente para destinos nacionais e internacionais, com cobertura médica, cancelamento e suporte em até 190 países.',
+      items:[
+        {t:'Assistência médica em viagem', s:'Cobertura para emergências médicas fora de casa.'},
+        {t:'Cobertura de cancelamento', s:'Proteção contra imprevistos que impedem a viagem.'},
+        {t:'Repatriação', s:'Transporte de volta ao domicílio em casos graves.'},
+        {t:'Suporte jurídico e de bagagem', s:'Apoio em caso de extravio ou problemas legais.'},
+      ],
+      disclaimer:'O plano Individual cobre destinos nacionais. O plano Família inclui cobertura internacional. Consulte as condições gerais da apólice.',
+    },
+    {
+      id:'financeiro', alt:false, label:'Financeiro 360',
+      icon:<ic.Chart width={22} height={22}/>,
+      photoGrad:'linear-gradient(135deg,#78350F,#F59E0B)',
+      photoTitle:'Construa uma vida financeira sólida',
+      imgSrc:'assets/MU-financeiro.webp',
+      title:'Transforme sua', titleHL:'vida financeira',
+      desc:'O Hub Velox conecta você a crédito com condições diferenciadas, seguros essenciais e uma jornada de educação financeira para tomar decisões com mais segurança.',
+      items:[
+        {t:'Hub Velox de crédito', s:'Crédito pessoal, veicular e imobiliário com taxas especiais.'},
+        {t:'Seguros essenciais', s:'Vida, residência e acidentes pessoais com preços acessíveis.'},
+        {t:'Educação financeira', s:'Conteúdos, ferramentas e suporte para organizar suas finanças.'},
+        {t:'Proteção contra fraudes', s:'Monitoramento e suporte em casos de fraude financeira.'},
+      ],
+    },
+  ];
+
+  return (
+    <>
+      <Header theme={theme} toggle={toggle}/>
+      <main>
+        <Hero/>
+        <Pilares/>
+        {benSections.map(s => <BenSection key={s.id} {...s}/>)}
+        <Planos/>
+        <Comp/>
+        <Como/>
+        <FAQ/>
+        <Contato/>
+        <CtaFinal/>
+      </main>
+      <Footer/>
+      <a href={`https://wa.me/${WA}?text=${WA_MSG}`} target="_blank" rel="noopener noreferrer"
+        className="wa-float" aria-label="Falar no WhatsApp" title="Falar no WhatsApp">
+        <ic.Wa width={28} height={28}/>
+      </a>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
