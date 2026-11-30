@@ -1536,7 +1536,7 @@ function Planos() {
       tier: 'Essencial', name: 'Select Vida 360', sub: 'Plano Individual',
       priceAnual:'747', pix:'R$ 709,65', pix2:'5% off no Pix', parc:'ou 12× de R$ 62,25',
       cta:'Contratar Individual',
-      items:['Telemedicina 24h com especialistas','Descontos em consultas e exames','Hub Velox — crédito e educação financeira','Seguro Viagem Nacional incluso'],
+      items:['Telemedicina 24h com especialistas','Hub Velox — crédito e finanças','Seguro Viagem Nacional incluso'],
     },
     {
       tier: 'Mais completo', name: 'Select Vida 360 Família', sub: 'Plano Família', destaque: true,
@@ -1598,11 +1598,9 @@ function Planos() {
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 function Comp() {
   const rows = [
-    ['Telemedicina 24h',true,true],['Descontos em consultas e exames',true,true],
-    ['Descontos em medicamentos',true,true],
+    ['Telemedicina 24h',true,true],
     ['Hub Velox — crédito e finanças',true,true],['Seguro Viagem Nacional',true,true],
     ['Seguro Viagem Internacional',false,true],['Cobertura para cônjuge e dependentes',false,true],
-    ['Suporte jurídico básico',true,true],
   ];
   const Y = () => <span className="check-y"><ic.CheckCircle width={20} height={20}/></span>;
   const N = () => <span className="check-n"><ic.XMark width={18} height={18}/></span>;
@@ -1863,8 +1861,6 @@ function App() {
       desc:'Acesso imediato a médicos online, descontos reais em consultas, exames e medicamentos — para você e sua família, 24 horas por dia, 365 dias por ano.',
       items:[
         {t:'Telemedicina 24h', s:'Consulte médicos de múltiplas especialidades sem sair de casa.'},
-        {t:'Descontos em consultas e exames', s:'Rede credenciada com até 50% de desconto.'},
-        {t:'Descontos em medicamentos', s:'Farmácias parceiras com condições especiais.'},
         {t:'Check-up preventivo', s:'Apoio a cuidados preventivos e acompanhamento de saúde.'},
       ],
       disclaimer:'A telemedicina é prestada por médicos devidamente habilitados. Consultas de emergência devem ser realizadas em unidades de pronto-socorro.',
@@ -1878,10 +1874,7 @@ function App() {
       title:'Viaje pelo mundo', titleHL:'com segurança total',
       desc:'Assistência em viagem abrangente para destinos nacionais e internacionais, com cobertura médica, cancelamento e suporte em até 190 países.',
       items:[
-        {t:'Assistência médica em viagem', s:'Cobertura para emergências médicas fora de casa.'},
         {t:'Cobertura de cancelamento', s:'Proteção contra imprevistos que impedem a viagem.'},
-        {t:'Repatriação', s:'Transporte de volta ao domicílio em casos graves.'},
-        {t:'Suporte jurídico e de bagagem', s:'Apoio em caso de extravio ou problemas legais.'},
       ],
       disclaimer:'O plano Individual cobre destinos nacionais. O plano Família inclui cobertura internacional. Consulte as condições gerais da apólice.',
     },
@@ -1896,8 +1889,6 @@ function App() {
       items:[
         {t:'Hub Velox de crédito', s:'Crédito pessoal, veicular e imobiliário com taxas especiais.'},
         {t:'Seguros essenciais', s:'Vida, residência e acidentes pessoais com preços acessíveis.'},
-        {t:'Educação financeira', s:'Conteúdos, ferramentas e suporte para organizar suas finanças.'},
-        {t:'Proteção contra fraudes', s:'Monitoramento e suporte em casos de fraude financeira.'},
       ],
     },
   ];
